@@ -226,7 +226,7 @@ public class MainActivity extends Activity {
             return "Commune introuvable";
 
         } catch (Exception e) {
-            return "Erreur de lecture de la base";
+        return "Erreur : " + e.getMessage();   
 
         } finally {
             if (curseur != null) curseur.close();
