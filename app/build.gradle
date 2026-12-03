@@ -7,7 +7,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'fr.maposition.communes'
+        applicationId 'fr.maposition.communes.test'
         minSdk 26
         targetSdk 28
         versionCode 1
