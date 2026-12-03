@@ -200,7 +200,7 @@ public class MainActivity extends Activity {
                 base.getAbsolutePath(),
                 null,
                 SQLiteDatabase.OPEN_READONLY);
-
+// Lecture de toutes les communes, sans table limites
         curseur = db.rawQuery(
         "SELECT nom, geometrie FROM communes",
         null
