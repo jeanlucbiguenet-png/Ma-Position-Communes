@@ -201,17 +201,10 @@ public class MainActivity extends Activity {
                 null,
                 SQLiteDatabase.OPEN_READONLY);
 
-            curseur = db.rawQuery(
-                "SELECT c.nom, c.geometrie FROM limites l " +
-                "JOIN communes c ON c.id = l.id " +
-                "WHERE l.min_lon <= ? AND l.max_lon >= ? " +
-                "AND l.min_lat <= ? AND l.max_lat >= ?",
-                new String[]{
-                    String.valueOf(lon),
-                    String.valueOf(lon),
-                    String.valueOf(lat),
-                    String.valueOf(lat)
-                });
+        curseur = db.rawQuery(
+        "SELECT nom, geometrie FROM communes",
+        null
+);
 
             while (curseur.moveToNext()) {
 
