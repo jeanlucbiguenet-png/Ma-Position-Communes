@@ -159,8 +159,9 @@ public class MainActivity extends Activity {
                     String commune = trouverCommune(
                         location.getLongitude(),
                         location.getLatitude());
-
-                    affichage.setText(commune);
+affichage.setText(commune);
+mettreAJourBandeau(commune);
+                   
                 }
 
                 @Override
