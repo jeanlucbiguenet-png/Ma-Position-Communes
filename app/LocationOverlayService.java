@@ -1,0 +1,103 @@
+package fr.maposition.communes;
+
+import android.app.Service;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.os.IBinder;
+import android.view.Gravity;
+import android.view.WindowManager;
+import android.widget.TextView;
+
+public class LocationOverlayService extends Service {
+
+    private WindowManager fenetre;
+    private TextView bandeau;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        String canal = "ma_position_communes";
+        NotificationManager gestion =
+                getSystemService(NotificationManager.class);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel c = new NotificationChannel(
+                    canal,
+                    "Ma Position Communes",
+                    NotificationManager.IMPORTANCE_LOW);
+            gestion.createNotificationChannel(c);
+        }
+
+        Notification notification =
+                new Notification.Builder(this, canal)
+                .setContentTitle("Ma Position Communes")
+                .setContentText("Affichage de la commune")
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .build();
+
+        startForeground(1, notification);
+
+        fenetre = (WindowManager)
+                getSystemService(WINDOW_SERVICE);
+
+        bandeau = new TextView(this);
+        bandeau.setTextColor(Color.WHITE);
+        bandeau.setTextSize(18);
+        bandeau.setPadding(20, 12, 20, 12);
+        bandeau.setGravity(Gravity.CENTER);
+
+        GradientDrawable fond = new GradientDrawable();
+        fond.setColor(Color.rgb(30, 80, 140));
+        fond.setCornerRadius(15);
+        bandeau.setBackground(fond);
+
+        WindowManager.LayoutParams parametres =
+                new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                PixelFormat.TRANSLUCENT);
+
+        parametres.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        parametres.y = 40;
+
+        fenetre.addView(bandeau, parametres);
+        bandeau.setText("Recherche de la commune...");
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int id) {
+
+        if (intent != null) {
+            String commune = intent.getStringExtra("commune");
+
+            if (commune != null && bandeau != null) {
+                bandeau.setText(commune);
+            }
+        }
+
+        return START_STICKY;
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+
+        if (fenetre != null && bandeau != null) {
+            fenetre.removeView(bandeau);
+        }
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+}
