@@ -303,7 +303,7 @@ mettreAJourBandeau(commune);
         return dedans;
     }
 
-    @Override
+
     private void mettreAJourBandeau(String commune) {
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
