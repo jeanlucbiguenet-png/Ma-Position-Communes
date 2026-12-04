@@ -2,6 +2,7 @@ package fr.maposition.communes;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Build;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -307,6 +308,33 @@ mettreAJourBandeau(commune);
     }
 
     @Override
+    private void mettreAJourBandeau(String commune) {
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+            && !Settings.canDrawOverlays(this)) {
+
+        affichage.setText(
+                "Autorisez l'affichage du bandeau dans les paramètres.");
+
+        Intent intent = new Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName()));
+
+        startActivity(intent);
+        return;
+    }
+
+    Intent service = new Intent(
+            this, LocationOverlayService.class);
+
+    service.putExtra("commune", commune);
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        startForegroundService(service);
+    } else {
+        startService(service);
+    }
+}
     protected void onDestroy() {
         super.onDestroy();
 
