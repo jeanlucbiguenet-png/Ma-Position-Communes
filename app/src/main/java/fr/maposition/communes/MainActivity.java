@@ -173,11 +173,7 @@ mettreAJourBandeau(commune);
                 @Override
                 public void onProviderDisabled(String provider) {}
 
-                @Override
-                public void onStatusChanged(
-                        String provider,
-                        int status,
-                        Bundle extras) {}
+              
             };
 
             gps.requestLocationUpdates(
