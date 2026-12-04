@@ -11,6 +11,8 @@ import android.location.LocationManager;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
+import android.provider.Settings;
+import android.graphics.PixelFormat;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
