@@ -11,6 +11,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.IBinder;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.widget.TextView;
 
@@ -18,7 +19,10 @@ public class LocationOverlayService extends Service {
 
     private WindowManager fenetre;
     private TextView bandeau;
-
+private WindowManager.LayoutParams parametres;
+private int positionInitialeX, positionInitialeY;
+private float toucherInitialX, toucherInitialY;
+    private boolean bandeauVisible = false;
     @Override
     public void onCreate() {
         super.onCreate();
@@ -58,7 +62,7 @@ public class LocationOverlayService extends Service {
         fond.setCornerRadius(15);
         bandeau.setBackground(fond);
 
-        WindowManager.LayoutParams parametres =
+        parametres =
                 new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -70,6 +74,31 @@ public class LocationOverlayService extends Service {
         parametres.y = 40;
 
         fenetre.addView(bandeau, parametres);
+        bandeauVisible = true;
+        bandeau.setOnTouchListener((vue, evenement) -> {
+
+    switch (evenement.getAction()) {
+
+        case MotionEvent.ACTION_DOWN:
+            positionInitialeX = parametres.x;
+            positionInitialeY = parametres.y;
+            toucherInitialX = evenement.getRawX();
+            toucherInitialY = evenement.getRawY();
+            return true;
+
+        case MotionEvent.ACTION_MOVE:
+            parametres.x = positionInitialeX
+                    + (int)(evenement.getRawX() - toucherInitialX);
+            parametres.y = positionInitialeY
+                    + (int)(evenement.getRawY() - toucherInitialY);
+
+            fenetre.updateViewLayout(bandeau, parametres);
+            return true;
+    }
+
+    return true;
+});
+        
         bandeau.setText("Recherche de la commune...");
     }
 
@@ -78,7 +107,21 @@ public class LocationOverlayService extends Service {
 
         if (intent != null) {
             String commune = intent.getStringExtra("commune");
-
+String action = intent.getAction();
+        if ("MASQUER".equals(action)) {
+    if (bandeauVisible && fenetre != null && bandeau != null) {
+        fenetre.removeView(bandeau);
+        bandeauVisible = false;
+    }
+    return START_STICKY;
+}  
+     if ("AFFICHER".equals(action)) {
+    if (!bandeauVisible && fenetre != null && bandeau != null) {
+        fenetre.addView(bandeau, parametres);
+        bandeauVisible = true;
+    }
+    return START_STICKY;
+}       
             if (commune != null && bandeau != null) {
                 bandeau.setText(commune);
             }
@@ -91,7 +134,7 @@ public class LocationOverlayService extends Service {
     public void onDestroy() {
         super.onDestroy();
 
-        if (fenetre != null && bandeau != null) {
+        if (bandeauVisible && fenetre != null && bandeau != null) {
             fenetre.removeView(bandeau);
         }
     }
