@@ -13,12 +13,14 @@ import android.os.IBinder;
 import android.view.Gravity;
 import android.view.WindowManager;
 import android.widget.TextView;
-
+import android.view.MotionEvent;
 public class LocationOverlayService extends Service {
 
     private WindowManager fenetre;
     private TextView bandeau;
-
+private WindowManager.LayoutParams parametres;
+private int positionInitialeX, positionInitialeY;
+private float toucherInitialX, toucherInitialY;
     @Override
     public void onCreate() {
         super.onCreate();
@@ -58,7 +60,7 @@ public class LocationOverlayService extends Service {
         fond.setCornerRadius(15);
         bandeau.setBackground(fond);
 
-        WindowManager.LayoutParams parametres =
+      parametres =
                 new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -70,6 +72,29 @@ public class LocationOverlayService extends Service {
         parametres.y = 40;
 
         fenetre.addView(bandeau, parametres);
+        bandeau.setOnTouchListener((vue, evenement) -> {
+
+    switch (evenement.getAction()) {
+
+        case MotionEvent.ACTION_DOWN:
+            positionInitialeX = parametres.x;
+            positionInitialeY = parametres.y;
+            toucherInitialX = evenement.getRawX();
+            toucherInitialY = evenement.getRawY();
+            return true;
+
+        case MotionEvent.ACTION_MOVE:
+            parametres.x = positionInitialeX
+                    + (int)(evenement.getRawX() - toucherInitialX);
+            parametres.y = positionInitialeY
+                    + (int)(evenement.getRawY() - toucherInitialY);
+
+            fenetre.updateViewLayout(bandeau, parametres);
+            return true;
+    }
+
+    return true;
+});
         bandeau.setText("Recherche de la commune...");
     }
 
