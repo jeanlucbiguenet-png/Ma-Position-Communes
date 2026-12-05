@@ -99,27 +99,45 @@ private float toucherInitialX, toucherInitialY;
     }
 
     @Override
-    public int onStartCommand(Intent intent, int flags, int id) {
+  public int onStartCommand(Intent intent, int flags, int id) {
 
-        if (intent != null) {
-            String commune = intent.getStringExtra("commune");
+    if (intent != null) {
+        String action = intent.getAction();
+        String commune = intent.getStringExtra("commune");
 
-            if (commune != null && bandeau != null) {
-                bandeau.setText(commune);
+        if ("MASQUER".equals(action)) {
+            if (bandeauVisible && fenetre != null && bandeau != null) {
+                fenetre.removeView(bandeau);
+                bandeauVisible = false;
             }
+            return START_STICKY;
         }
 
-        return START_STICKY;
-    }
+        if ("AFFICHER".equals(action)) {
+            if (!bandeauVisible && fenetre != null && bandeau != null) {
+                fenetre.addView(bandeau, parametres);
+                bandeauVisible = true;
+            }
+            return START_STICKY;
+        }
 
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-
-        if (fenetre != null && bandeau != null) {
-            fenetre.removeView(bandeau);
+        if (commune != null && bandeau != null) {
+            bandeau.setText(commune);
         }
     }
+
+    return START_STICKY;
+}
+
+@Override
+public void onDestroy() {
+    super.onDestroy();
+
+    if (bandeauVisible && fenetre != null && bandeau != null) {
+        fenetre.removeView(bandeau);
+        bandeauVisible = false;
+    }
+}
 
     @Override
     public IBinder onBind(Intent intent) {
