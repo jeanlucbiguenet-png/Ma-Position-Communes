@@ -53,7 +53,25 @@ public class MainActivity extends Activity {
         Button demarrer = new Button(this);
         demarrer.setText("Démarrer le GPS");
         page.addView(demarrer);
+Button afficher = new Button(this);
+afficher.setText("Afficher le bandeau");
+page.addView(afficher);
 
+Button masquer = new Button(this);
+masquer.setText("Masquer le bandeau");
+page.addView(masquer);
+
+afficher.setOnClickListener(v -> {
+    Intent service = new Intent(this, LocationOverlayService.class);
+    service.setAction("AFFICHER");
+    startService(service);
+});
+
+masquer.setOnClickListener(v -> {
+    Intent service = new Intent(this, LocationOverlayService.class);
+    service.setAction("MASQUER");
+    startService(service);
+});
         setContentView(page);
 
         base = new File(getFilesDir(), "communes.db");
