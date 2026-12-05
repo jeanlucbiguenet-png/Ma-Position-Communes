@@ -198,7 +198,7 @@ mettreAJourBandeau(commune);
 
             gps.requestLocationUpdates(
                 LocationManager.GPS_PROVIDER,
-                5000,
+               15000,
                 5,
                 ecouteurGPS);
 
