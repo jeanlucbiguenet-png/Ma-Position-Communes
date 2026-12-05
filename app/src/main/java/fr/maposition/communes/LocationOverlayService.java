@@ -18,6 +18,7 @@ public class LocationOverlayService extends Service {
 
     private WindowManager fenetre;
     private TextView bandeau;
+    private boolean bandeauVisible = false;
 private WindowManager.LayoutParams parametres;
 private int positionInitialeX, positionInitialeY;
 private float toucherInitialX, toucherInitialY;
