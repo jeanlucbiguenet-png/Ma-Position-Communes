@@ -180,7 +180,9 @@ masquer.setOnClickListener(v -> {
                     String commune = trouverCommune(
                         location.getLongitude(),
                         location.getLatitude());
-affichage.setText(commune);
+affichage.setText("GPS reçu : " + location.getLatitude()
+        + " / " + location.getLongitude()
+        + " — " + commune);
 mettreAJourBandeau(commune);
                    
                 }
