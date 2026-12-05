@@ -120,9 +120,8 @@ masquer.setOnClickListener(v -> {
 
                 affichage.setText("Base des communes installée.");
 
-       } catch (Exception e) {
-    affichage.setText("Erreur de copie : " + e.getMessage());
-}
+               } catch (Exception e) {
+                affichage.setText("Erreur de copie : " + e.getMessage());
             }
         }
     }
